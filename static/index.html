@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>NO MERCY</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+  <canvas id="game-canvas" tabindex="0"></canvas>
+
+  <!-- Sniper Scope Overlay -->
+  <div id="scope-overlay" class="hidden">
+    <div class="scope-ring">
+      <div class="scope-h"></div>
+      <div class="scope-v"></div>
+      <div class="scope-dot"></div>
+    </div>
+  </div>
+
+  <!-- Red Dot Sight Overlay (AR & SMG only) -->
+  <div id="red-dot-overlay" class="hidden">
+    <div class="rd-housing">
+      <span class="rd-tick rd-l"></span>
+      <span class="rd-tick rd-r"></span>
+      <span class="rd-tick rd-b"></span>
+      <span class="rd-dot"></span>
+    </div>
+  </div>
+
+  <!-- Damage Flash Vignette -->
+  <div id="damage-vignette"></div>
+
+  <!-- Crosshair + Hitmarker -->
+  <div id="hud-center" class="hidden">
+    <div id="crosshair">
+      <span class="ch-tick ch-t"></span>
+      <span class="ch-tick ch-b"></span>
+      <span class="ch-tick ch-l"></span>
+      <span class="ch-tick ch-r"></span>
+      <span class="ch-dot"></span>
+    </div>
+    <div id="hitmarker" class="hidden"></div>
+  </div>
+
+  <!-- Achievement Toast -->
+  <div id="achieve-toast" class="achieve-toast hidden"></div>
+
+  <!-- In-Game HUD -->
+  <div id="hud" class="hidden">
+    <div class="hud-top-left">
+      <button id="hud-room" class="badge copy-badge" title="Copy Room Code">FFA1</button>
+      <span id="hud-ping" class="badge">0 ms</span>
+      <button id="btn-menu" class="icon-btn" title="Menu">☰</button>
+      <button id="btn-touch-toggle" class="icon-btn" title="Mobile Controls">📱</button>
+      <button id="btn-hud-leave" class="icon-btn danger-icon" title="Leave">✕</button>
+    </div>
+
+    <div class="hud-top-center">
+      <div id="hud-mode" class="mode-tag">FFA</div>
+      <div id="hud-timer" class="timer-val">5:00</div>
+      <div id="hud-tdm-score" class="tdm-score hidden">
+        <span class="sc-blue">0</span>
+        <span class="sc-sep">:</span>
+        <span class="sc-red">0</span>
+      </div>
+      <div id="hud-bots-lead" class="tdm-score hidden">
+        <span id="bots-lead-val">0 / 40</span>
+      </div>
+    </div>
+
+    <div id="kill-feed" class="hud-top-right"></div>
+
+    <div class="hud-bottom-left">
+      <div class="pc-hints" id="pc-hints">[LMB] Shoot &nbsp; [RMB / Q] ADS &nbsp; [SPACE] Jump &nbsp; [C] Crouch &nbsp; [R] Reload &nbsp; [ESC] Menu</div>
+      <div class="hp-row">
+        <span id="hud-hp-num" class="hp-num">100</span>
+        <span class="hp-unit">HP</span>
+      </div>
+      <div class="hp-bar-bg">
+        <div id="hud-hp-fill" class="hp-bar-fill"></div>
+      </div>
+    </div>
+
+    <div class="hud-bottom-center" id="slide-indicator">
+      <span id="crouch-pill" class="crouch-pill"><span class="key-cap">C</span> CROUCH</span>
+      <span class="key-cap">SHIFT</span>
+      <svg class="slide-svg" viewBox="0 0 28 24" fill="currentColor">
+        <circle cx="19" cy="5" r="2.6"/>
+        <path d="M16 9l-5 4-6 1.5a1.4 1.4 0 0 0 .7 2.7l7-1.6 3.2-2.2 2.5 3.6a1.4 1.4 0 1 0 2.3-1.6L17.4 9.5A1.5 1.5 0 0 0 16 9z"/>
+        <path d="M2 19.5h9M4 22h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+      <span class="slide-chevrons">›››</span>
+    </div>
+
+    <div class="hud-bottom-right">
+      <div id="hud-weapon-svg" class="weapon-svg"></div>
+      <div id="hud-weapon-name" class="weapon-name">Assault Rifle</div>
+      <div class="ammo-row">
+        <span class="ammo-label">Ammo</span>
+        <span id="hud-ammo" class="ammo-val">30</span>
+        <span class="ammo-slash">/</span>
+        <span id="hud-ammo-max" class="ammo-max">30</span>
+      </div>
+      <div id="reload-bar-wrap" class="reload-bar-wrap hidden">
+        <div id="reload-bar-fill" class="reload-bar-fill"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Touch Controls (Icon-Driven + Customizable!) -->
+  <div id="mobile-controls" class="hidden">
+    <div id="joy-zone" data-mctrl="joy">
+      <div id="joy-base">
+        <div id="joy-knob"></div>
+      </div>
+    </div>
+    <div id="look-zone"></div>
+    <div id="mobile-actions" class="mobile-actions">
+      <button id="btn-ads" class="m-btn m-btn-sm" data-mctrl="ads" aria-label="Scope">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <circle cx="12" cy="12" r="7"/>
+          <path d="M12 2v4M12 18v4M2 12h4M18 12h4"/>
+          <circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/>
+        </svg>
+      </button>
+      <button id="btn-reload" class="m-btn m-btn-sm" data-mctrl="reload" aria-label="Reload">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12a9 9 0 1 1-2.64-6.36"/>
+          <polyline points="21 3 21 9 15 9"/>
+        </svg>
+      </button>
+      <button id="btn-slide" class="m-btn m-btn-sm" data-mctrl="slide" aria-label="Slide">
+        <svg viewBox="0 0 28 24" fill="currentColor">
+          <circle cx="19" cy="5" r="2.6"/>
+          <path d="M16 9l-5 4-6 1.5a1.4 1.4 0 0 0 .7 2.7l7-1.6 3.2-2.2 2.5 3.6a1.4 1.4 0 1 0 2.3-1.6L17.4 9.5A1.5 1.5 0 0 0 16 9z"/>
+          <path d="M2 19.5h9M4 22h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+      </button>
+      <button id="btn-crouch" class="m-btn m-btn-sm" data-mctrl="crouch" aria-label="Crouch">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <circle cx="13" cy="6.2" r="2.3"/>
+          <path d="M10.5 10.2l3.4.5 2.4 2.3a1.1 1.1 0 0 1-1.5 1.6l-1.9-1.6-1 2.9 2.6 1.6a1.2 1.2 0 0 1-.6 2.2H9.2a1.2 1.2 0 0 1-1-1.8l1.6-2.8.7-4.9z"/>
+        </svg>
+      </button>
+      <button id="btn-jump" class="m-btn m-btn-md" data-mctrl="jump" aria-label="Jump">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <circle cx="13" cy="4.2" r="2.2"/>
+          <path d="M9.5 8.5l3.5-1.2 4 2.5a1.2 1.2 0 0 1-1.3 2l-2.6-1.5-.8 3.2 3.2 3.3a1.2 1.2 0 1 1-1.7 1.7L11 15.6l-3.4 2.3a1.2 1.2 0 1 1-1.3-2l3.6-2.5.8-3.4-2.5 1a1.2 1.2 0 1 1-.9-2.2l2.2-.3z"/>
+          <path d="M5 20.5h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity="0.55"/>
+        </svg>
+      </button>
+      <button id="btn-fire" class="m-btn m-btn-fire" data-mctrl="fire" aria-label="Fire">
+        <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <circle cx="14" cy="14" r="7.5"/>
+          <path d="M14 2.5v4M14 21.5v4M2.5 14h4M21.5 14h4"/>
+          <circle cx="14" cy="14" r="2.5" fill="currentColor" stroke="none"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Control Customizer Bar -->
+  <div id="mobile-editor-bar" class="mobile-editor-bar hidden">
+    <div class="me-row">
+      <span class="me-title">DRAG BUTTONS</span>
+      <label class="me-lbl">SIZE <input id="me-scale" type="range" min="0.75" max="1.35" step="0.05" value="1" /></label>
+      <button id="me-mirror" class="btn btn-sm">MIRROR</button>
+      <button id="me-reset" class="btn btn-sm">RESET</button>
+      <button id="me-done" class="btn btn-primary btn-sm">DONE</button>
+    </div>
+  </div>
+
+  <!-- Compact After-Death Gun Selector & Respawn Dock (Does NOT cover whole screen!) -->
+  <div id="death-dock" class="death-dock hidden">
+    <div class="death-head">
+      <span class="death-badge">ELIMINATED</span>
+      <span id="death-by" class="death-sub"></span>
+    </div>
+    <div id="death-weapons" class="death-weapons"></div>
+    <div class="death-actions">
+      <button id="btn-respawn" class="btn btn-primary btn-sm" disabled>2.0s</button>
+      <button id="btn-death-leave" class="btn btn-danger btn-sm">LEAVE</button>
+    </div>
+  </div>
+
+  <!-- Initial Select Class Overlay -->
+  <div id="class-screen" class="overlay hidden">
+    <div class="class-wrap">
+      <h2 class="class-heading">SELECT CLASS</h2>
+      <div id="class-team-bar" class="class-team-bar hidden">
+        <button id="btn-pick-blue" class="t-pill blue">BLUE TEAM</button>
+        <button id="btn-pick-red" class="t-pill red">RED TEAM</button>
+      </div>
+      <div id="class-cards" class="class-cards"></div>
+      <button id="btn-class-leave" class="btn btn-danger">LEAVE ROOM</button>
+    </div>
+  </div>
+
+  <!-- Scoreboard / Pause Menu -->
+  <div id="pause-screen" class="overlay hidden">
+    <div class="panel pause-panel">
+      <div class="panel-head">
+        <span id="pause-room-title">ROOM</span>
+        <span id="pause-format" class="tag">FFA</span>
+      </div>
+      <table class="score-table">
+        <thead>
+          <tr><th>PLAYER</th><th>TEAM</th><th>K</th><th>D</th></tr>
+        </thead>
+        <tbody id="score-tbody"></tbody>
+      </table>
+      <div class="pause-controls">
+        <label class="sens-row">
+          <span>SENSITIVITY</span>
+          <input id="sens-slider" type="range" min="0.5" max="3.0" step="0.1" value="1.1" />
+        </label>
+        <div class="pause-btns">
+          <button id="btn-resume" class="btn btn-primary">RESUME</button>
+          <button id="btn-customize-mobile" class="btn">CONTROLS</button>
+          <button id="btn-switch-team" class="btn hidden">SWITCH TEAM</button>
+          <button id="btn-leave" class="btn btn-danger">LEAVE</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Match Over Overlay -->
+  <div id="match-over-screen" class="overlay hidden">
+    <div class="panel over-panel">
+      <div id="over-winner" class="over-winner">MATCH OVER</div>
+      <table class="score-table">
+        <thead>
+          <tr><th>PLAYER</th><th>TEAM</th><th>K</th><th>D</th></tr>
+        </thead>
+        <tbody id="over-tbody"></tbody>
+      </table>
+      <button id="btn-over-leave" class="btn btn-danger">LEAVE ROOM</button>
+    </div>
+  </div>
+
+  <!-- Online Waiting Room (Create Room Code + Join Wait + Start Match) -->
+  <div id="wait-screen" class="overlay hidden">
+    <div class="panel wait-panel">
+      <div class="wait-code-row">
+        <span class="wait-lbl">ROOM CODE</span>
+        <span id="wait-code" class="wait-code">----</span>
+        <button id="btn-copy-code" class="btn btn-sm">COPY</button>
+      </div>
+      <div id="wait-count" class="wait-count">1 / 6 PLAYERS</div>
+      <div id="wait-players" class="wait-players"></div>
+      <div class="wait-actions">
+        <button id="btn-start-match" class="btn btn-primary btn-lg">START MATCH</button>
+        <button id="btn-wait-leave" class="btn btn-danger">LEAVE</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lobby Screen (Online vs Offline Only) -->
+  <div id="lobby-screen" class="overlay">
+    <div class="panel lobby-panel">
+      <div class="lobby-header">
+        <div class="brand">NO MERCY</div>
+        <div id="lobby-badges" class="lobby-badges"></div>
+      </div>
+
+      <div class="identity-row">
+        <input id="input-name" class="input" type="text" maxlength="14" placeholder="Enter nickname..." />
+        <select id="sel-tag" class="mini-sel tag-sel" title="Player Tag">
+          <option value="">NO TAG</option>
+          <option value="ACE">[ACE]</option>
+          <option value="PRO">[PRO]</option>
+          <option value="VIP">[VIP]</option>
+          <option value="SNPR">[SNPR]</option>
+          <option value="GHOST">[GHOST]</option>
+        </select>
+      </div>
+
+      <!-- Two Modes Only: ONLINE vs OFFLINE -->
+      <div class="play-tabs">
+        <button class="tab-btn active" data-playtab="online">ONLINE</button>
+        <button class="tab-btn" data-playtab="offline">OFFLINE</button>
+      </div>
+
+      <!-- Online Mode Panel (Create Room with Code + Join by Code) -->
+      <div id="panel-online" class="play-section">
+        <button id="btn-create-play" class="btn btn-primary btn-lg">CREATE ROOM</button>
+
+        <div class="join-row">
+          <input id="input-code" class="input code-input" type="text" maxlength="8" placeholder="ENTER CODE" />
+          <button id="btn-join-code" class="btn">JOIN</button>
+        </div>
+
+        <div class="rooms-list" id="rooms-list"></div>
+      </div>
+
+      <!-- Offline Mode Panel (Bots Only, No Online/Join) -->
+      <div id="panel-offline" class="play-section hidden">
+        <div class="bots-config">
+          <span class="cfg-label">DIFFICULTY</span>
+          <div class="diff-pills">
+            <button class="pill" data-diff="easy">EASY</button>
+            <button class="pill active" data-diff="medium">MEDIUM</button>
+            <button class="pill" data-diff="hard">HARD</button>
+          </div>
+        </div>
+        <button id="btn-play-bots" class="btn btn-primary btn-lg">PLAY OFFLINE</button>
+      </div>
+
+      <div id="lobby-error" class="lobby-err"></div>
+    </div>
+  </div>
+
+  <script type="module" src="/static/js/game.js"></script>
+</body>
+</html>

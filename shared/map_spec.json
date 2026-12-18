@@ -1,0 +1,123 @@
+{
+  "name": "Canyon Facility",
+  "bounds": {
+    "minX": -28,
+    "maxX": 28,
+    "minZ": -42,
+    "maxZ": 42
+  },
+  "colliders": [
+    { "id": "perim_w", "min": [-30, 0, -44], "max": [-24, 12, 44], "mat": "cliff", "castShadow": true },
+    { "id": "perim_e", "min": [24, 0, -44], "max": [30, 12, 44], "mat": "cliff", "castShadow": true },
+    { "id": "perim_n", "min": [-30, 0, -44], "max": [30, 12, -39], "mat": "cliff", "castShadow": true },
+    { "id": "perim_s", "min": [-30, 0, 39], "max": [30, 12, 44], "mat": "cliff", "castShadow": true },
+
+    { "id": "cliff_w1", "min": [-24, 0, -34], "max": [-21, 9, -22], "mat": "cliff", "castShadow": true },
+    { "id": "cliff_w2", "min": [-24, 0, -10], "max": [-20.5, 9.5, 10], "mat": "cliff", "castShadow": true },
+    { "id": "cliff_w3", "min": [-24, 0, 22], "max": [-21, 9, 34], "mat": "cliff", "castShadow": true },
+
+    { "id": "mid_wall_n", "min": [-6.5, 0, -21], "max": [-4.5, 4.2, -9], "mat": "concrete", "castShadow": true },
+    { "id": "mid_wall_s", "min": [-6.5, 0, 9], "max": [-4.5, 4.2, 21], "mat": "concrete", "castShadow": true },
+
+    { "id": "bunk_w_n1", "min": [8, 0, -20], "max": [9.2, 6.8, -17.5], "mat": "concrete", "castShadow": true },
+    { "id": "bunk_w_n2", "min": [8, 0, -11.5], "max": [9.2, 6.8, -3.5], "mat": "concrete", "castShadow": true },
+    { "id": "bunk_w_s2", "min": [8, 0, 3.5], "max": [9.2, 6.8, 11.5], "mat": "concrete", "castShadow": true },
+    { "id": "bunk_w_s1", "min": [8, 0, 17.5], "max": [9.2, 6.8, 20], "mat": "concrete", "castShadow": true },
+
+    { "id": "bunk_w_lintel_n", "min": [8, 3.8, -17.5], "max": [9.2, 6.8, -11.5], "mat": "concrete", "castShadow": true },
+    { "id": "bunk_w_lintel_c", "min": [8, 4.0, -3.5], "max": [9.2, 6.8, 3.5], "mat": "concrete", "castShadow": true },
+    { "id": "bunk_w_lintel_s", "min": [8, 3.8, 11.5], "max": [9.2, 6.8, 17.5], "mat": "concrete", "castShadow": true },
+
+    { "id": "bunk_n_w", "min": [8, 0, -20], "max": [13.5, 6.8, -18.8], "mat": "concrete", "castShadow": true },
+    { "id": "bunk_n_e", "min": [19.5, 0, -20], "max": [24, 6.8, -18.8], "mat": "concrete", "castShadow": true },
+    { "id": "bunk_n_lintel", "min": [13.5, 3.8, -20], "max": [19.5, 6.8, -18.8], "mat": "concrete", "castShadow": true },
+
+    { "id": "bunk_s_w", "min": [8, 0, 18.8], "max": [13.5, 6.8, 20], "mat": "concrete", "castShadow": true },
+    { "id": "bunk_s_e", "min": [19.5, 0, 18.8], "max": [24, 6.8, 20], "mat": "concrete", "castShadow": true },
+    { "id": "bunk_s_lintel", "min": [13.5, 3.8, 18.8], "max": [19.5, 6.8, 20], "mat": "concrete", "castShadow": true },
+
+    { "id": "bunk_roof", "min": [8, 6.2, -20], "max": [24, 7.0, 20], "mat": "concreteDark", "castShadow": true },
+
+    { "id": "bunk_catwalk", "min": [18.5, 0, -7], "max": [23.8, 1.8, 7], "mat": "metalFloor", "castShadow": true },
+    { "id": "bunk_crate_n", "min": [12.5, 0, -10.5], "max": [14.5, 1.5, -8.5], "mat": "crate", "castShadow": true },
+    { "id": "bunk_crate_s", "min": [12.5, 0, 8.5], "max": [14.5, 1.5, 10.5], "mat": "crate", "castShadow": true },
+    { "id": "bunk_crate_c", "min": [13.2, 0, -1.2], "max": [15.0, 1.4, 1.2], "mat": "crateMetal", "castShadow": true },
+
+    { "id": "mid_cover_c1", "min": [-1.2, 0, -1.4], "max": [1.4, 1.55, 1.4], "mat": "crate", "castShadow": true },
+    { "id": "mid_cover_c2", "min": [-1.0, 1.55, -0.8], "max": [0.8, 2.55, 0.8], "mat": "crateMetal", "castShadow": true },
+    { "id": "mid_cover_n", "min": [-0.5, 0, -15], "max": [2.2, 1.5, -13], "mat": "concrete", "castShadow": true },
+    { "id": "mid_cover_s", "min": [-0.5, 0, 13], "max": [2.2, 1.5, 15], "mat": "concrete", "castShadow": true },
+    { "id": "mid_pillar_ne", "min": [3.5, 0, -7.5], "max": [5.2, 2.4, -5.8], "mat": "concreteDark", "castShadow": true },
+    { "id": "mid_pillar_se", "min": [3.5, 0, 5.8], "max": [5.2, 2.4, 7.5], "mat": "concreteDark", "castShadow": true },
+
+    { "id": "canyon_crate_c", "min": [-13.5, 0, -1.2], "max": [-11.3, 1.6, 1.2], "mat": "crate", "castShadow": true },
+    { "id": "canyon_crate_n", "min": [-16.0, 0, -18.5], "max": [-13.6, 1.6, -16.5], "mat": "crate", "castShadow": true },
+    { "id": "canyon_crate_n2", "min": [-15.5, 1.6, -18.2], "max": [-14.0, 2.8, -16.8], "mat": "crate", "castShadow": true },
+    { "id": "canyon_crate_s", "min": [-16.0, 0, 16.5], "max": [-13.6, 1.6, 18.5], "mat": "crate", "castShadow": true },
+    { "id": "canyon_crate_s2", "min": [-15.5, 1.6, 16.8], "max": [-14.0, 2.8, 18.2], "mat": "crate", "castShadow": true },
+
+    { "id": "canyon_rock_n", "min": [-18.5, 0, -7.5], "max": [-16.2, 2.1, -5.2], "mat": "cliff", "castShadow": true },
+    { "id": "canyon_rock_s", "min": [-18.5, 0, 5.2], "max": [-16.2, 2.1, 7.5], "mat": "cliff", "castShadow": true },
+
+    { "id": "spawn_cover_n1", "min": [-10, 0, -29], "max": [-6, 1.5, -27.5], "mat": "concrete", "castShadow": true },
+    { "id": "spawn_cover_n2", "min": [5, 0, -29.5], "max": [9, 1.5, -28], "mat": "crateMetal", "castShadow": true },
+    { "id": "spawn_cover_s1", "min": [-10, 0, 27.5], "max": [-6, 1.5, 29], "mat": "concrete", "castShadow": true },
+    { "id": "spawn_cover_s2", "min": [5, 0, 28], "max": [9, 1.5, 29.5], "mat": "crateMetal", "castShadow": true }
+  ],
+  "ramps": [
+    {
+      "id": "bunk_ramp_n",
+      "minX": 18.5,
+      "maxX": 23.8,
+      "minZ": -14.0,
+      "maxZ": -7.0,
+      "yStart": 0.0,
+      "yEnd": 1.8,
+      "axis": "z",
+      "dir": 1
+    },
+    {
+      "id": "bunk_ramp_s",
+      "minX": 18.5,
+      "maxX": 23.8,
+      "minZ": 7.0,
+      "maxZ": 14.0,
+      "yStart": 1.8,
+      "yEnd": 0.0,
+      "axis": "z",
+      "dir": -1
+    }
+  ],
+  "spawns": {
+    "blue": [
+      { "x": -15, "y": 0, "z": -35, "yaw": 3.14159 },
+      { "x": -8, "y": 0, "z": -35, "yaw": 3.14159 },
+      { "x": 0, "y": 0, "z": -35, "yaw": 3.14159 },
+      { "x": 8, "y": 0, "z": -35, "yaw": 3.14159 },
+      { "x": 16, "y": 0, "z": -34, "yaw": 3.14159 },
+      { "x": -2, "y": 0, "z": -32, "yaw": 3.14159 }
+    ],
+    "red": [
+      { "x": -15, "y": 0, "z": 35, "yaw": 0 },
+      { "x": -8, "y": 0, "z": 35, "yaw": 0 },
+      { "x": 0, "y": 0, "z": 35, "yaw": 0 },
+      { "x": 8, "y": 0, "z": 35, "yaw": 0 },
+      { "x": 16, "y": 0, "z": 34, "yaw": 0 },
+      { "x": -2, "y": 0, "z": 32, "yaw": 0 }
+    ],
+    "ffa": [
+      { "x": -16, "y": 0, "z": -34, "yaw": 3.0 },
+      { "x": 16, "y": 0, "z": -33, "yaw": 3.2 },
+      { "x": -16, "y": 0, "z": 34, "yaw": 0.1 },
+      { "x": 16, "y": 0, "z": 33, "yaw": -0.1 },
+      { "x": -18, "y": 0, "z": 0, "yaw": -1.57 },
+      { "x": 20.5, "y": 1.85, "z": 0, "yaw": 1.57 },
+      { "x": 1, "y": 0, "z": -24, "yaw": 3.14 },
+      { "x": 1, "y": 0, "z": 24, "yaw": 0 },
+      { "x": -12, "y": 0, "z": -12, "yaw": 2.6 },
+      { "x": -12, "y": 0, "z": 12, "yaw": 0.5 },
+      { "x": 14, "y": 0, "z": -15, "yaw": 2.8 },
+      { "x": 14, "y": 0, "z": 15, "yaw": 0.3 }
+    ]
+  }
+}
